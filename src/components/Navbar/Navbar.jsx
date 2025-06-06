@@ -35,7 +35,7 @@ const Navbar = () => {
         : navLinks.slice(0, 2);
 
     return (
-        <nav className='flex items-center justify-between container mx-auto lg:px-[90px] md:px-[50px] px-[20px] lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px]'>
+        <nav className='flex items-center justify-between container mx-auto lg:px-[90px] md:px-[50px] px-[20px] lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px] sticky top-0 left-0 z-50 bg-[#fff]'>
             <Link to={"/"}>
                 <img className='h-[40px]' src={logo} alt="" />
             </Link>
@@ -53,7 +53,12 @@ const Navbar = () => {
                     }
                 </ul>
                 <Link to={"/login"}>
-                    Login
+                    <button class="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500">
+                        <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                        <span class="relative z-10">
+                            Login
+                        </span>
+                    </button>
                 </Link>
             </div>
         </nav>
