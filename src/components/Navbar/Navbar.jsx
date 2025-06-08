@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
 import logo from '../../assets/icones/logo_v4.png';
 
 
@@ -27,15 +27,43 @@ const navLinks = [
 ]
 
 const Navbar = () => {
-
+    const [navbarBg, setNavbarBg] = useState(false);
     const [user, setUser] = useState(true);
+
+    const location = useLocation();
+
+    const changeBackground = () => {
+        if (window.scrollY >= 30) {
+            setNavbarBg(true);
+        } else {
+            setNavbarBg(false);
+        }
+    };
+
+    useEffect(() => {
+        if (location.pathname === "/") {
+            window.addEventListener("scroll", changeBackground);
+            // Reset scroll bg state on mount
+            changeBackground();
+        } else {
+            setNavbarBg(true); // Always white background on non-home paths
+        }
+
+        return () => {
+            window.removeEventListener("scroll", changeBackground);
+        };
+    }, [location.pathname]);
 
     const visibleLinks = user
         ? navLinks
         : navLinks.slice(0, 2);
 
     return (
-        <nav className='flex items-center justify-between container mx-auto lg:px-[90px] md:px-[50px] px-[20px] lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px] sticky top-0 left-0 z-50 bg-[#fff]'>
+        <nav className={`${navbarBg ? "bg-[#fff] shadow-md" : "bg-transparent"} 
+        flex items-center justify-between duration-500 
+        container mx-auto lg:px-[90px] md:px-[50px] px-[20px] 
+        lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px] 
+        fixed top-0 left-0 z-50`}>
             <Link to={"/"}>
                 <img className='h-[40px]' src={logo} alt="" />
             </Link>
@@ -53,8 +81,8 @@ const Navbar = () => {
                     }
                 </ul>
                 <Link to={"/login"}>
-                    <button class="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500">
-                        <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                    <button class="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                        <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
                         <span class="relative z-10">
                             Login
                         </span>
