@@ -14,7 +14,7 @@ const Login = () => {
 
 
     return (
-        <div className='h-full container mx-auto lg:px-[90px] md:px-[50px] px-[20px] flex items-center justify-center bg-[#F8F8F8] py-[55px] mt-[11vh]'>
+        <div className='h-full container mx-auto lg:px-[90px] md:px-[50px] px-[20px] flex items-center justify-center bg-[#F8F8F8] py-[55px]'>
             <div className='h-full w-[65%] bg-[#fff] rounded-md flex items-center'>
                 <div className='w-[50%] flex flex-col items-center justify-center'>
                     <img className='h-[50vh]' src={image} alt="image" />
@@ -49,9 +49,9 @@ const Login = () => {
                             <p className='text-[#817f91]'>Remember me!</p>
                         </div>
 
-                        <button type='submit' class="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
-                            <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                            <span class="relative z-10">
+                        <button type='submit' className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="relative z-10">
                                 Sign In
                             </span>
                         </button>
@@ -65,20 +65,20 @@ const Login = () => {
                         </div>
                         <div className='flex items-center justify-center gap-[20px]'>
                             <button class="relative h-[40px] w-[40px] text-white bg-[#1877F2] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500 flex items-center justify-center">
-                                <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                                <span class="relative z-10">
+                                <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                                <span className="relative z-10">
                                     <FaFacebookF className='text-[20px]' />
                                 </span>
                             </button>
                             <button class="relative h-[40px] w-[40px] text-white bg-[#EA4335] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500 flex items-center justify-center">
-                                <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                                <span class="relative z-10">
+                                <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                                <span className="relative z-10">
                                     <FaGoogle className='text-[20px]' />
                                 </span>
                             </button>
                             <button class="relative h-[40px] w-[40px] text-white bg-[#6e5494] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500 flex items-center justify-center">
-                                <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                                <span class="relative z-10">
+                                <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-10 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                                <span className="relative z-10">
                                     <TbBrandGithubFilled className='text-[20px]' />
                                 </span>
                             </button>

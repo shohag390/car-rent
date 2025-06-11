@@ -12,10 +12,10 @@ const HomeLayout = () => {
     return (
         <div>
             <Hero />
-            <Plans />
-            <Vehicles />
             <About />
+            <Plans />
             <BannerTwo />
+            <Vehicles />
             <BannerThree />
             <WhyChooseUs />
             <Testimonials />

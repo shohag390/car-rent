@@ -4,9 +4,9 @@ import imageTwo from '../../assets/images/banner_car.png';
 
 const Hero = () => {
     return (
-        <div className='h-[100vh] w-full relative container mx-auto bg-[#F8F8F8]'>
-            <img className='h-[100vh] absolute right-0' src={imageOne} alt="" />
-            <div className='absolute top-0 left-0 right-0 h-full w-full flex items-center justify-between lg:px-[90px] md:px-[50px] px-[20px] pt-[10vh]'>
+        <div className='h-[89vh] w-full relative container mx-auto bg-[#F8F8F8]'>
+            <img className='h-[89vh] absolute right-0' src={imageOne} alt="" />
+            <div className='absolute top-0 left-0 right-0 h-full w-full flex items-center justify-between lg:px-[90px] md:px-[50px] px-[20px]'>
                 <div>
                     <h4 className='font-medium text-[22px] capitalize pb-[8px]'>
                         Plan your trip now
@@ -18,16 +18,16 @@ const Hero = () => {
                         To contribute to positive change and achieve our sustainability <br /> goals with many extraordinary
                     </p>
                     <div className='flex items-center gap-[20px]'>
-                        <button class="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
-                            <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                            <span class="relative z-10">
+                        <button className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="relative z-10">
                                 Book Ride
                             </span>
                         </button>
 
-                        <button class="relative px-[40px] py-[10px] text-white bg-[#000] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
-                            <span class="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-[#ffffff] opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                            <span class="relative z-10">
+                        <button className="relative px-[40px] py-[10px] text-white bg-[#000] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-[#ffffff] opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="relative z-10">
                                 Learn More
                             </span>
                         </button>

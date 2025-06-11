@@ -1,9 +1,15 @@
 import React from 'react';
 
-const Plan = () => {
+const Plan = ({ item }) => {
     return (
-        <div>
-            Plan
+        <div className='flex flex-col text-center justify-center items-center'>
+            <img className='h-[150px] w-[150px]' src={item?.icone} alt="" />
+            <h4 className='text-[25px] font-bold'>
+                {item?.heading}
+            </h4>
+            <p className='text-[#817f91]'>
+                {item?.paragraph}
+            </p>
         </div>
     );
 };
