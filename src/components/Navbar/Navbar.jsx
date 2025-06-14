@@ -28,13 +28,27 @@ const navLinks = [
 
 const Navbar = () => {
     const [user, setUser] = useState(true);
+    const [navbar, setNavbar] = useState(false);
+
+    const changeBackground = () => {
+        if (window.scrollY >= 80) {
+            setNavbar(true);
+        } else {
+            setNavbar(false);
+        }
+    };
+
+    window.addEventListener("scroll", changeBackground);
 
     const visibleLinks = user
         ? navLinks
         : navLinks.slice(0, 2);
 
     return (
-        <nav className={`flex items-center justify-between duration-500 container mx-auto lg:px-[90px] md:px-[50px] px-[20px] lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px] sticky top-0 left-0 z-50 bg-[#fff]`}>
+        <nav className={`${navbar
+            ? "navbar"
+            : ""
+            } flex items-center justify-between duration-500 container mx-auto lg:px-[120px] md:px-[50px] px-[20px] lg:h-[11vh] md:h-[10vh] h-full md:py-0 py-[10px] sticky top-0 left-0 z-50 bg-[#fff]`}>
             <Link to={"/"}>
                 <img className='h-[40px]' src={logo} alt="" />
             </Link>

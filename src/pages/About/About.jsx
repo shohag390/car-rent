@@ -6,11 +6,11 @@ import iconeThree from '../../assets/icones/parking.png';
 
 const About = () => {
     return (
-        <div className='flex items-center justify-between lg:px-[90px] md:px-[50px] px-[20px] container mx-auto py-[55px]'>
-            <div className='w-[50%]'>
-                <img src={image} alt="" />
+        <div className='flex items-center justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto pb-[55px] pt-[80px]'>
+            <div className='w-[40%]'>
+                <img className='rounded-md' src={image} alt="" />
             </div>
-            <div className='w-[50%]'>
+            <div className='w-[60%]'>
                 <h4 className='text-[22px] font-medium pb-[10px]'>
                     About Company
                 </h4>

@@ -6,8 +6,8 @@ const Hero = () => {
     return (
         <div className='h-[89vh] w-full relative container mx-auto bg-[#F8F8F8]'>
             <img className='h-[89vh] absolute right-0' src={imageOne} alt="" />
-            <div className='absolute top-0 left-0 right-0 h-full w-full flex items-center justify-between lg:px-[90px] md:px-[50px] px-[20px]'>
-                <div>
+            <div className='absolute top-0 left-0 right-0 h-full w-full flex items-center justify-between lg:px-[120px] md:px-[50px] px-[20px]'>
+                <div className='w-[50%]'>
                     <h4 className='font-medium text-[22px] capitalize pb-[8px]'>
                         Plan your trip now
                     </h4>
