@@ -1,6 +1,13 @@
 import React from 'react';
 import { FaFacebookF, FaTwitter } from "react-icons/fa6";
 import { AiFillInstagram } from "react-icons/ai";
+import { Link } from "react-router";
+import logo from "../../assets/icones/logo_v4.png";
+import { FaPhoneAlt } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+import { RiArrowRightDoubleFill } from "react-icons/ri";
+
+
 
 
 
@@ -28,12 +35,15 @@ const company = [
 ]
 const working = [
     {
+        path: "/",
         display: "Mon-Fri: 09:00AM - 09:00PM"
     },
     {
+        path: "/",
         display: "Sat: 09:00AM - 07:00PM"
     },
     {
+        path: "/",
         display: "Sun: Closed"
     },
 ]
@@ -41,14 +51,103 @@ const working = [
 
 const Footer = () => {
     return (
-        <footer className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px]'>
-            <div>
+        <footer className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] pt-[50px]'>
+            <div className='pb-[40px] grid grid-cols-4'>
+                <div>
+                    <Link to={"/"}>
+                        <img className='h-[40px]' src={logo} alt="" />
+                    </Link>
+                    <p className='text-[#817F91] pt-[20px]'>
+                        Use securing confined his shutters. <br /> Delightful as he it acceptance an <br /> solicitude discretion.
+                    </p>
 
+                    <div className='flex flex-col gap-[10px] pt-[25px]'>
+                        <div className='flex items-center gap-[10px]'>
+                            <FaPhoneAlt />
+                            <span>
+                                +880 1315390470
+                            </span>
+                        </div>
+                        <div className='flex items-center gap-[10px]'>
+                            <MdEmail />
+                            <span>
+                                carrental@gmail.com
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                        Company
+                    </h4>
+
+                    <ul className='pt-[20px] flex flex-col gap-[10px]'>
+                        {
+                            company?.map((item, index) => (
+                                <li key={index}>
+                                    <Link to={item?.path} className='flex items-center gap-[5px]'>
+                                        <RiArrowRightDoubleFill className='text-[#FF4C30]' />
+                                        <span className='text-[#817f91] hover:text-[#FF4C30] duration-500'>
+                                            {
+                                                item?.display
+                                            }
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))
+                        }
+                    </ul>
+
+                </div>
+                <div>
+                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                        working hours
+                    </h4>
+
+                    <ul className='pt-[20px] flex flex-col gap-[10px]'>
+                        {
+                            working?.map((item, index) => (
+                                <li key={index}>
+                                    <Link to={item?.path} className='flex items-center gap-[5px]'>
+                                        <RiArrowRightDoubleFill className='text-[#FF4C30]' />
+                                        <span className='text-[#817f91] hover:text-[#FF4C30] duration-500'>
+                                            {
+                                                item?.display
+                                            }
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                        subscription
+                    </h4>
+                    <p className='text-[#817F91] py-[20px] text-justify'>
+                        Subscribe your Email address for latest news & updates.
+                    </p>
+
+                    <form className='flex flex-col gap-[12px] items-center'>
+                        <input className='py-[10px] px-[20px] bg-[#e3e3e3] w-full rounded-[5px] focus:outline-none' type="email" placeholder='Enter Email Address' />
+                        <button className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500 w-full">
+                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="relative z-10">
+                                Submit
+                            </span>
+                        </button>
+                    </form>
+                </div>
             </div>
 
-            <div className='flex items-center justify-between'>
+            <div className='h-[1px] w-full bg-gray-300'></div>
+
+
+            {/* CopyRight Section */}
+            <div className='flex items-center justify-between py-[20px]'>
                 <div>
-                    <p>&copy; 2025 <span>Car Rantal.</span> All Rights Reserved</p>
+                    <p className='text-[#817F91]'>&copy; 2025 <span className='text-[#000] font-medium'>Car Rantal.</span> All Rights Reserved</p>
                 </div>
                 <div className='flex items-center gap-[10px]'>
                     <div>

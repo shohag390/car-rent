@@ -5,7 +5,6 @@ import About from '../pages/About/About';
 import BannerTwo from '../components/BannerTwo/BannerTwo';
 import BannerThree from '../components/BannerThree/BannerThree';
 import WhyChooseUs from '../components/WhyChooseUs/WhyChooseUs';
-import Testimonials from '../components/Testimonials/Testimonials';
 import Faqs from '../pages/Faqs/Faqs';
 
 const HomeLayout = () => {
@@ -18,7 +17,6 @@ const HomeLayout = () => {
             <Vehicles />
             <BannerThree />
             <WhyChooseUs />
-            <Testimonials />
             <Faqs />
         </div>
     );

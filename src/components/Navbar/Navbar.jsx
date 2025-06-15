@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from '../../assets/icones/logo_v4.png';
 import { IoLogIn } from 'react-icons/io5';
