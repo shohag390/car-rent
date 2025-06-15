@@ -24,3 +24,33 @@ html {
   background-size: 510px;
   background-repeat: no-repeat;
 }
+
+/* Customize Swiper pagination bullet */
+.swiper-pagination-bullet {
+  background-color: #FF4C30 !important;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #FF4C30 !important;
+}
+
+.cars-bg {
+  background-image: linear-gradient(#00000078), url("./assets/images/cars-bg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow:
+    0 8px 32px #0000001a,
+    inset 0 1px 0 #ffffff1a,
+    inset 0 -1px 0 #ffffff1a,
+    inset 0 0 2px 1px #ffffff1a;
+  position: relative;
+  overflow: hidden;
+}

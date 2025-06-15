@@ -1,9 +1,110 @@
-import React from 'react';
+import { useState, useEffect } from "react";
+import { FaTh, FaList } from "react-icons/fa";
+import Vehicle from "./Vehicle";
+import { FiSearch } from "react-icons/fi";
+import { IoMdCloudDownload } from "react-icons/io";
+
+
+
 
 const Vehicles = () => {
+    const [cars, setCars] = useState([]);
+    const [viewType, setViewType] = useState("grid");
+    const [sortOption, setSortOption] = useState("newest");
+    const [visibleCount, setVisibleCount] = useState(8);
+    const [searchTerm, setSearchTerm] = useState("");
+
+    useEffect(() => {
+        fetch("/cars.json")
+            .then(res => res.json())
+            .then(data => setCars(data.filter(car => car.availability)));
+    }, []);
+
+    const filteredCars = cars.filter(car =>
+        car.carModel.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        car.location.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    const sortedCars = [...filteredCars].sort((a, b) => {
+        if (sortOption === "newest") return b._id.localeCompare(a._id);
+        if (sortOption === "oldest") return a._id.localeCompare(b._id);
+        if (sortOption === "lowest") return a.dailyRentalPrice - b.dailyRentalPrice;
+        if (sortOption === "highest") return b.dailyRentalPrice - a.dailyRentalPrice;
+        return 0;
+    });
+
+    const visibleCars = sortedCars.slice(0, visibleCount);
+
     return (
-        <div>
-            Vehicles
+        <div className="container mx-auto pb-[55px]">
+            <div className="h-[30vh] w-full cars-bg lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-center">
+                <div className="flex items-center justify-between gap-[2px] p-[15px] glass-card rounded-md w-[80%]">
+                    <input
+                        type="text"
+                        placeholder="Search by model or location..."
+                        value={searchTerm}
+                        onChange={e => setSearchTerm(e.target.value)}
+                        className="w-[60%] h-[50px] bg-[#fff] focus:outline-0 rounded-l-md px-[25px]"
+                    />
+
+                    <select
+                        onChange={e => setSortOption(e.target.value)}
+                        className="w-[20%] h-[50px] bg-[#fff] focus:outline-0"
+                    >
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="lowest">Price: Low to High</option>
+                        <option value="highest">Price: High to Low</option>
+                    </select>
+
+                    <button className="relative w-[20%] h-[50px] text-white bg-[#FF4C30] overflow-hidden group rounded-r-md flex items-center justify-center btn active:scale-[.9] duration-500">
+                        <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                        <span className="relative z-10 flex items-center gap-[10px]">
+                            <span className="uppercase">
+                                Search
+                            </span>
+                            <FiSearch className='text-[20px]' />
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div className="flex justify-between items-start lg:px-[120px] md:px-[50px] px-[20px] py-[30px]">
+                <h4 className='text-[22px] font-medium'>
+                    Our Available Cars
+                </h4>
+                <div className="flex gap-4 items-center">
+                    <button onClick={() => setViewType("grid")}><FaTh className="text-[20px] hover:text-[#FF4C30] duration-500" /></button>
+                    <button onClick={() => setViewType("list")}><FaList className="text-[20px] hover:text-[#FF4C30] duration-500" /></button>
+                </div>
+            </div>
+            {/* Card Contanear */}
+            <div
+                className={`
+                    ${viewType === "grid"
+                        ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[20px]"
+                        : "flex flex-col gap-6"} lg:px-[120px] md:px-[50px] px-[20px]`}
+            >
+                {visibleCars.map(car => <Vehicle key={car?._id} car={car} />)}
+            </div>
+
+            {/* Load More Button */}
+
+            {visibleCount < sortedCars.length && (
+                <div className="text-center mt-8">
+                    <button
+                        onClick={() => setVisibleCount(prev => prev + 4)}
+                        className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                        <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                        <span className="relative z-10 flex items-center gap-[10px]">
+                            <span className="uppercase">
+                                Load More
+                            </span>
+                            <IoMdCloudDownload className='text-[20px]' />
+                        </span>
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

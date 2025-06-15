@@ -132,7 +132,7 @@ const Footer = () => {
                     <form className='flex flex-col gap-[12px] items-center'>
                         <input className='py-[10px] px-[20px] bg-[#e3e3e3] w-full rounded-[5px] focus:outline-none' type="email" placeholder='Enter Email Address' />
                         <button className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500 w-full">
-                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="absolute -top-1/2 -left-[40%] w-full h-[400px] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
                             <span className="relative z-10">
                                 Submit
                             </span>
@@ -150,18 +150,18 @@ const Footer = () => {
                     <p className='text-[#817F91]'>&copy; 2025 <span className='text-[#000] font-medium'>Car Rantal.</span> All Rights Reserved</p>
                 </div>
                 <div className='flex items-center gap-[10px]'>
-                    <div>
-                        <FaFacebookF />
-                    </div>
-                    <div>
-                        <FaTwitter />
-                    </div>
-                    <div>
-                        <AiFillInstagram />
-                    </div>
+                    <a href='https://www.facebook.com/smshohag.hossen.790/'>
+                        <FaFacebookF className='text-[18px] hover:text-[#FF4C30] duration-500' />
+                    </a>
+                    <a href='https://x.com/md_shohag_29'>
+                        <FaTwitter className='text-[18px] hover:text-[#FF4C30] duration-500' />
+                    </a>
+                    <a href='https://www.instagram.com/mdshohag9263/?hl=en'>
+                        <AiFillInstagram className='text-[18px] hover:text-[#FF4C30] duration-500' />
+                    </a>
                 </div>
-            </div>
-        </footer>
+            </div >
+        </footer >
     );
 };
 

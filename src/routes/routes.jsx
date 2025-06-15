@@ -4,6 +4,7 @@ import ErrorPage from "../pages/ErrorPage/ErrorPage";
 import HomeLayout from "../layout/HomeLayout";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
+import CarsLayout from "../layout/CarsLayout";
 
 const router = createBrowserRouter([
     {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
             {
                 path: "/register",
                 element: <Register />
+            },
+            {
+                path: "/available-car",
+                element: <CarsLayout />
             },
 
         ]

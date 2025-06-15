@@ -1,0 +1,152 @@
+[
+    {
+        "_id": "664fc1e1e01f4a1a9b301a01",
+        "carModel": "Toyota Corolla 2021",
+        "dailyRentalPrice": 45,
+        "availability": true,
+        "registrationNumber": "TX-4583-Z",
+        "features": [
+            "AC",
+            "GPS",
+            "Bluetooth",
+            "Rear Camera"
+        ],
+        "description": "A reliable and fuel-efficient sedan perfect for city travel.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/pjH8FF8R/cars9.jpg",
+        "location": "Dallas, TX"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a02",
+        "carModel": "Honda Civic 2020",
+        "dailyRentalPrice": 50,
+        "availability": true,
+        "registrationNumber": "CA-9982-K",
+        "features": [
+            "AC",
+            "Cruise Control",
+            "Bluetooth"
+        ],
+        "description": "Stylish, compact, and comfortable for long drives.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/3mnt09t3/cars2.jpg",
+        "location": "San Diego, CA"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a03",
+        "carModel": "Ford Mustang 2022",
+        "dailyRentalPrice": 120,
+        "availability": true,
+        "registrationNumber": "NY-1234-GT",
+        "features": [
+            "AC",
+            "GPS",
+            "Heated Seats",
+            "Convertible"
+        ],
+        "description": "Drive in style with this sporty and powerful Mustang.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/XxN42fSF/cars5.jpg",
+        "location": "New York, NY"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a04",
+        "carModel": "Chevrolet Tahoe 2021",
+        "dailyRentalPrice": 90,
+        "availability": true,
+        "registrationNumber": "IL-7722-C",
+        "features": [
+            "AC",
+            "GPS",
+            "7-Seater",
+            "All Wheel Drive"
+        ],
+        "description": "Spacious and powerful SUV for family trips and off-road drives.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/HpR32mL2/cars8.jpg",
+        "location": "Chicago, IL"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a05",
+        "carModel": "Tesla Model 3 2023",
+        "dailyRentalPrice": 150,
+        "availability": true,
+        "registrationNumber": "FL-EV33-T",
+        "features": [
+            "AC",
+            "GPS",
+            "AutoPilot",
+            "Electric"
+        ],
+        "description": "Experience the future with this fully electric, tech-packed sedan.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/DfL3hsXK/cars10.jpg",
+        "location": "Miami, FL"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a06",
+        "carModel": "Nissan Altima 2019",
+        "dailyRentalPrice": 40,
+        "availability": true,
+        "registrationNumber": "AZ-4521-B",
+        "features": [
+            "AC",
+            "Bluetooth",
+            "Cruise Control"
+        ],
+        "description": "Smooth ride with excellent fuel efficiency and comfort.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/GfHSNQCK/cars6.jpg",
+        "location": "Phoenix, AZ"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a07",
+        "carModel": "BMW X5 2022",
+        "dailyRentalPrice": 130,
+        "availability": true,
+        "registrationNumber": "NJ-8865-X",
+        "features": [
+            "AC",
+            "GPS",
+            "Leather Seats",
+            "Sunroof"
+        ],
+        "description": "Luxury SUV with a smooth drive and powerful performance.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/C3RxMXcH/cars7.jpg",
+        "location": "Newark, NJ"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a08",
+        "carModel": "Hyundai Elantra 2020",
+        "dailyRentalPrice": 38,
+        "availability": true,
+        "registrationNumber": "GA-3291-H",
+        "features": [
+            "AC",
+            "Bluetooth",
+            "Touchscreen Display"
+        ],
+        "description": "Great economy car with smart features and comfortable interiors.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/jv41qn9z/cars4.jpg",
+        "location": "Atlanta, GA"
+    },
+    {
+        "_id": "664fc1e1e01f4a1a9b301a09",
+        "carModel": "Kia Sorento 2021",
+        "dailyRentalPrice": 70,
+        "availability": true,
+        "registrationNumber": "WA-7610-K",
+        "features": [
+            "AC",
+            "GPS",
+            "7-Seater",
+            "Rear Camera"
+        ],
+        "description": "Mid-size SUV offering space, comfort, and modern features.",
+        "bookingCount": 0,
+        "imageUrl": "https://i.ibb.co/99dDzMhd/cars1.jpg",
+        "location": "Seattle, WA"
+    }
+]
