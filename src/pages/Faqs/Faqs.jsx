@@ -5,30 +5,33 @@ import Faq from './Faq';
 
 const faqs = [
     {
-        question: "What is special about comparing rental car deals?",
-        answer:
-            "Use securing confined his shutters. Delightful as he it acceptance an solicitude discretion reasonably. Carriage we husbands advanced an perceive greatest. Totally dearest expense on demesne ye he. Curiosity excellent commanded in me. Unpleasing impression themselves to at assistance acceptance my or.",
+        question: "Is there a mileage limit on rental cars?",
+        answer: "Most of our rentals include unlimited mileage. However, some luxury or long-distance rentals may have mileage restrictions. Please check the rental terms."
     },
     {
-        question: "How do I find the best car rental deals?",
-        answer:
-            "Use securing confined his shutters. Delightful as he it acceptance an solicitude discretion reasonably. Carriage we husbands advanced an perceive greatest. Totally dearest expense on demesne ye he. Curiosity excellent commanded in me. Unpleasing impression themselves to at assistance acceptance my or.",
+        question: "What documents do I need to rent a car?",
+        answer: "You'll need a valid driver's license, a national ID or passport, and a credit or debit card for payment."
     },
     {
-        question: "Can I change my order after placing it?",
-        answer: "Yes, you can change your order within 2 hours of placing it.",
+        question: "Can I return the car to a different location?",
+        answer: "Yes, we offer one-way rentals. Additional charges may apply depending on the drop-off location."
     },
+    {
+        question: "What happens if I return the car late?",
+        answer: "A grace period may apply, but additional hourly or daily charges will be incurred for late returns. We recommend contacting us if you're running late."
+    }
 ];
 
 const Faqs = () => {
-    const [openIndex, setOpenIndex] = useState(null);
+    const [openIndex, setOpenIndex] = useState(0);
 
     const toggleFAQ = (index) => {
-        setOpenIndex(openIndex === index ? null : index);
+        if (openIndex === index) return;
+        setOpenIndex(index);
     };
 
     return (
-        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px]">
+        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px] faq-bg">
             <SectionHeader
                 header={"Frequently Asked Questions"}
                 title={"FAQ"}
@@ -36,9 +39,9 @@ const Faqs = () => {
                     "Use securing confined his shutters. Delightful as he it acceptance an solicitude discretion reasonably. Carriage we husbands advanced an perceive greatest."
                 }
             />
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div className="flex items-center justify-between gap-[20px]">
                 <div className="w-full lg:w-1/2">
-                    <img src={leftImage} alt="FAQ" />
+                    <img className='w-full' src={leftImage} alt="FAQ" />
                 </div>
                 <div className="w-full lg:w-1/2 flex flex-col">
                     {faqs.map((faq, index) => {

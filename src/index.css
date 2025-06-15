@@ -9,3 +9,18 @@ html {
 .navbar {
   box-shadow: 0px 0px 4px #d7d7d7;
 }
+
+.banner-two {
+  background-image: linear-gradient(rgba(3, 0, 30, 0.659)), url("./assets/images/car_action.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* background-attachment: fixed; */
+}
+
+.faq-bg {
+  background-image: url("./assets/images/faq.png");
+  background-position: left bottom;
+  background-size: 510px;
+  background-repeat: no-repeat;
+}

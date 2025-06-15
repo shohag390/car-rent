@@ -4,6 +4,7 @@ import imgTwo from '../../assets/icones/iconbox2.png';
 import imgThree from '../../assets/icones/iconbox3.png';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import Plan from './Plan';
+import { IoArrowRedoCircleSharp } from 'react-icons/io5';
 
 const carPlans = [
     {
@@ -36,6 +37,20 @@ const Plans = () => {
                     carPlans?.map((item) => <Plan key={item?.id} item={item} />)
                 }
             </div>
+
+            <div className='flex items-center justify-center pt-[55px] pb-[20px]'>
+                <button className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                    <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                    <span className="relative z-10 flex items-center gap-[10px]">
+                        <span>
+                            Learn More
+                        </span>
+                        <IoArrowRedoCircleSharp className='text-[20px]' />
+                    </span>
+                </button>
+            </div>
+
+
         </div>
     );
 };

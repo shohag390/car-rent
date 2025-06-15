@@ -2,9 +2,9 @@ const Faq = ({ faq, toggleFAQ, index, isActive }) => {
     return (
         <div
             onClick={() => toggleFAQ(index)}
-            className={`p-5 cursor-pointer`}
+            className={`p-[10px] cursor-pointer`}
         >
-            <h3 className={`text-[20px] px-[20px] py-[10px] font-semibold flex justify-between items-center ${isActive ? "bg-[#ff4c30] text-white" : "bg-white"
+            <h3 className={`text-[20px] px-[20px] py-[10px] font-semibold flex justify-between items-center rounded-md ${isActive ? "bg-[#ff4c30] text-white" : "bg-white"
                 }`}>
                 {faq.question}
                 <span>{isActive ? "−" : "+"}</span>

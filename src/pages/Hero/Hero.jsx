@@ -1,6 +1,8 @@
 import React from 'react';
 import imageOne from '../../assets/images/banner_image.png';
 import imageTwo from '../../assets/images/banner_car.png';
+import { IoArrowRedoCircleSharp, IoCheckmarkCircle } from 'react-icons/io5';
+
 
 const Hero = () => {
     return (
@@ -20,15 +22,23 @@ const Hero = () => {
                     <div className='flex items-center gap-[20px]'>
                         <button className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
                             <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                            <span className="relative z-10">
-                                Book Ride
+                            <span className="relative z-10 flex items-center gap-[10px]">
+                                <span>
+                                    Book Ride
+                                </span>
+                                <IoCheckmarkCircle className='text-[20px]' />
                             </span>
                         </button>
 
                         <button className="relative px-[40px] py-[10px] text-white bg-[#000] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
                             <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-[#ffffff] opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                            <span className="relative z-10">
-                                Learn More
+                            <span className="relative z-10 flex items-center gap-[10px]">
+                                <span>
+                                    Learn More
+                                </span>
+
+                                <IoArrowRedoCircleSharp className='text-[20px]' />
+
                             </span>
                         </button>
                     </div>
