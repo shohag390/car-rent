@@ -31,7 +31,7 @@ const Faqs = () => {
     };
 
     return (
-        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px] faq-bg">
+        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] lg:py-[55px] py-[45px] faq-bg">
             <SectionHeader
                 header={"Frequently Asked Questions"}
                 title={"FAQ"}
@@ -39,7 +39,7 @@ const Faqs = () => {
                     "Use securing confined his shutters. Delightful as he it acceptance an solicitude discretion reasonably. Carriage we husbands advanced an perceive greatest."
                 }
             />
-            <div className="lg:flex lg:items-center lg:justify-between gap-[20px]">
+            <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-[20px] gap-[15px]">
                 <div className="w-full lg:w-1/2">
                     <img className='w-full' src={leftImage} alt="FAQ" />
                 </div>

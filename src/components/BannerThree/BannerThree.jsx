@@ -3,8 +3,8 @@ import image from '../../assets/images/display_car.png'
 
 const BannerThree = () => {
     return (
-        <div className='flex items-center justify-center'>
-            <img className='lg:h-[450px]' src={image} alt="" />
+        <div className='flex container mx-auto lg:px-[120px] md:px-[50px] px-[20px] items-center justify-center'>
+            <img className='lg:h-[450px] h-full' src={image} alt="" />
         </div>
     );
 };

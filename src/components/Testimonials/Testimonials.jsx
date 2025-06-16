@@ -44,7 +44,7 @@ const Testimonials = () => {
 
 
     return (
-        <div className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px] bg-[#F8F8F8]'>
+        <div className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] lg:py-[55px] py-[45px] bg-[#F8F8F8]'>
             <SectionHeader header={"Clients' Testimonials"} title={"Reviewed by People"} description={"Certain but she but shyness why cottage. Guy the put instrument sir entreaties affronting. Pretended exquisite see cordially the you. Weeks quiet do vexed."} />
 
             <div className="relative pb-[55px]">
