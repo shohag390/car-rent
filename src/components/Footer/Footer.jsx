@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaFacebookF, FaTwitter } from "react-icons/fa6";
 import { AiFillInstagram } from "react-icons/ai";
 import { Link } from "react-router";
@@ -6,10 +5,6 @@ import logo from "../../assets/icones/logo_v4.png";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { RiArrowRightDoubleFill } from "react-icons/ri";
-
-
-
-
 
 const company = [
     {
@@ -51,24 +46,24 @@ const working = [
 
 const Footer = () => {
     return (
-        <footer className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] pt-[50px]'>
-            <div className='pb-[40px] grid lg:grid-cols-4 grid-cols-1'>
+        <footer className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] lg:pt-[50px] pt-[45px]'>
+            <div className='pb-[40px] grid lg:grid-cols-4 grid-cols-1 lg:gap-0 gap-[25px]'>
                 <div>
                     <Link to={"/"}>
                         <img className='h-[40px]' src={logo} alt="" />
                     </Link>
-                    <p className='text-[#817F91] pt-[20px]'>
-                        Use securing confined his shutters. <br /> Delightful as he it acceptance an <br /> solicitude discretion.
+                    <p className='text-[#817F91] lg:pt-[20px] pt-[16px]'>
+                        Use securing confined his shutters. <br className="lg:inline-block hidden" /> Delightful as he it acceptance an <br className="lg:inline-block hidden" /> solicitude discretion.
                     </p>
 
-                    <div className='flex flex-col gap-[10px] pt-[25px]'>
-                        <div className='flex items-center gap-[10px]'>
+                    <div className='flex flex-col gap-[10px] lg:pt-[25px] pt-[20px]'>
+                        <div className='flex items-center lg:gap-[10px] gap-[6px]'>
                             <FaPhoneAlt />
                             <span>
                                 +880 1315390470
                             </span>
                         </div>
-                        <div className='flex items-center gap-[10px]'>
+                        <div className='flex items-center lg:gap-[10px] gap-[6px]'>
                             <MdEmail />
                             <span>
                                 carrental@gmail.com
@@ -77,11 +72,11 @@ const Footer = () => {
                     </div>
                 </div>
                 <div>
-                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                    <h4 className='uppercase font-medium text-[#000] lg:text-[22px] text-[20px]'>
                         Company
                     </h4>
 
-                    <ul className='pt-[20px] flex flex-col gap-[10px]'>
+                    <ul className='lg:pt-[20px] pt-[10px] flex flex-col lg:gap-[10px] gap-[8px]'>
                         {
                             company?.map((item, index) => (
                                 <li key={index}>
@@ -100,11 +95,11 @@ const Footer = () => {
 
                 </div>
                 <div>
-                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                    <h4 className='uppercase font-medium text-[#000] lg:text-[22px] text-[20px]'>
                         working hours
                     </h4>
 
-                    <ul className='pt-[20px] flex flex-col gap-[10px]'>
+                    <ul className='lg:pt-[20px] pt-[10px] flex flex-col lg:gap-[10px] gap-[8px]'>
                         {
                             working?.map((item, index) => (
                                 <li key={index}>
@@ -122,10 +117,10 @@ const Footer = () => {
                     </ul>
                 </div>
                 <div>
-                    <h4 className='uppercase font-medium text-[#000] text-[22px]'>
+                    <h4 className='uppercase font-medium text-[#000] lg:text-[22px] text-[20px]'>
                         subscription
                     </h4>
-                    <p className='text-[#817F91] py-[20px] text-justify'>
+                    <p className='text-[#817F91] lg:pt-[20px] pt-[16px] lg:pb-[18px] pb-[15px]'>
                         Subscribe your Email address for latest news & updates.
                     </p>
 
@@ -149,7 +144,7 @@ const Footer = () => {
                 <div>
                     <p className='text-[#817F91]'>&copy; 2025 <span className='text-[#000] font-medium'>Car Rantal.</span> All Rights Reserved</p>
                 </div>
-                <div className='flex items-center gap-[10px]'>
+                <div className='flex items-center lg:gap-[10px] gap-[8px]'>
                     <a href='https://www.facebook.com/smshohag.hossen.790/'>
                         <FaFacebookF className='text-[18px] hover:text-[#FF4C30] duration-500' />
                     </a>
