@@ -38,9 +38,9 @@ const Cars = () => {
 
                     <button
                         onClick={() => setVisibleCount(prev => prev + 4)}
-                        className="relative px-[40px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                        className="relative lg:px-[40px] px-[20px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
                         <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                        <span className="relative z-10 flex items-center gap-[10px]">
+                        <span className="relative z-10 flex items-center lg:gap-[10px] gap-[5px]">
                             <span className="capitalize">
                                 Available Cars
                             </span>

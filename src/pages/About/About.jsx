@@ -6,41 +6,41 @@ import iconeThree from '../../assets/icones/parking.png';
 
 const About = () => {
     return (
-        <div className='lg:flex lg:items-center lg:justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto py-[100px]'>
-            <div className='w-[40%]'>
+        <div className='flex lg:flex-row flex-col lg:items-center lg:justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto lg:py-[100px] py-[50px]'>
+            <div className='lg:w-[40%] w-full'>
                 <img className='rounded-md' src={image} alt="" />
             </div>
-            <div className='w-[60%]'>
-                <h4 className='text-[22px] font-medium pb-[10px]'>
+            <div className='lg:w-[60%] w-full'>
+                <h4 className='lg:text-[22px] text-[20px] font-medium lg:pb-[10px] pb-[5px]'>
                     About Company
                 </h4>
-                <h1 className='font-bold text-[50px] leading-[55px] capitalize'>
-                    You start the engine <br /> and your adventure <br /> begins
+                <h1 className='font-bold lg:text-[50px] text-[35px] lg:leading-[55px] leading-[40px]'>
+                    You start the engine <br className='lg:inline-block hidden' /> and your adventure <br className='lg:inline-block hidden' /> begins
                 </h1>
                 <p className='text-[#817f91] text-justify pt-[15px]'>
                     Certain but she but shyness why cottage. Guy the put instrument sir entreaties affronting. Pretended exquisite see cordially the you. Weeks quiet do vexed or whose. Motionless if no to affronting imprudence no precaution. My indulged as disposal strongly attended.
                 </p>
 
-                <div className='lg:flex lg:items-center gap-[30px] pt-[35px]'>
+                <div className='flex items-center lg:gap-[30px] gap-[15px] lg:pt-[35px] pt-[25px]'>
                     <div className=''>
-                        <img src={iconeOne} alt="image" />
+                        <img className='lg:h-[40px] h-[30px]' src={iconeOne} alt="image" />
                         <div className='flex items-center gap-[15px]'>
-                            <h2 className='text-[45px] font-bold'>20</h2>
-                            <p className='text-[#817f91] font-medium leading-[20px]'>car <br /> Types</p>
+                            <h2 className='lg:text-[45px] text-[30px] font-bold'>20</h2>
+                            <p className='text-[#817f91] font-medium lg:leading-[20px] leading-[16px]'>car <br /> Types</p>
                         </div>
                     </div>
                     <div className=''>
-                        <img src={iconeTwo} alt="image" />
+                        <img className='lg:h-[40px] h-[30px]' src={iconeTwo} alt="image" />
                         <div className='flex items-center gap-[15px]'>
-                            <h2 className='text-[45px] font-bold'>85</h2>
-                            <p className='text-[#817f91] font-medium leading-[20px]'>Rental <br /> Outlets</p>
+                            <h2 className='lg:text-[45px] text-[30px] font-bold'>85</h2>
+                            <p className='text-[#817f91] font-medium lg:leading-[20px] leading-[16px]'>Rental <br /> Outlets</p>
                         </div>
                     </div>
                     <div className=''>
-                        <img src={iconeThree} alt="image" />
+                        <img className='lg:h-[40px] h-[30px]' src={iconeThree} alt="image" />
                         <div className='flex items-center gap-[15px]'>
-                            <h2 className='text-[45px] font-bold'>75</h2>
-                            <p className='text-[#817f91] font-medium leading-[20px]'>car <br /> Types</p>
+                            <h2 className='lg:text-[45px] text-[30px] font-bold'>75</h2>
+                            <p className='text-[#817f91] font-medium lg:leading-[20px] leading-[16px]'>car <br /> Types</p>
                         </div>
                     </div>
                 </div>

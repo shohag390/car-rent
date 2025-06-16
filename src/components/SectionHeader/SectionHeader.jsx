@@ -6,10 +6,10 @@ const SectionHeader = ({ header, title, description }) => {
 
 
     return (
-        <div className='pb-[50px] flex flex-col items-center justify-center text-center'>
-            <h4 className='text-[22px] font-medium'>{title}</h4>
-            <h2 className='font-bold text-[35px] capitalize'>{header}</h2>
-            <p className='text-[#817f91] w-[35%]'>
+        <div className='lg:pb-[50px] pb-[20px] flex flex-col items-center justify-center text-center'>
+            <h4 className='lg:text-[22px] text-[20px] font-medium'>{title}</h4>
+            <h2 className='font-bold lg:text-[35px] text-[30px] capitalize'>{header}</h2>
+            <p className='text-[#817f91] lg:w-[35%] w-full'>
                 {description}
             </p>
         </div>
