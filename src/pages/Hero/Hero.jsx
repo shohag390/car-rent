@@ -1,4 +1,3 @@
-import React from 'react';
 import imageOne from '../../assets/images/banner_image.png';
 import imageTwo from '../../assets/images/banner_car.png';
 import { IoArrowRedoCircleSharp, IoCheckmarkCircle } from 'react-icons/io5';
@@ -7,7 +6,7 @@ import { IoArrowRedoCircleSharp, IoCheckmarkCircle } from 'react-icons/io5';
 const Hero = () => {
     return (
         <div className='lg:h-[89vh] h-full w-full lg:relative container mx-auto bg-[#F8F8F8]'>
-            <img className='lg:h-[89vh] h-[50vh] lg:absolute right-0 hidden' src={imageOne} alt="" />
+            <img className='lg:h-[89vh] lg:absolute lg:right-0 lg:inline-block hidden' src={imageOne} alt="" />
             <div className='lg:absolute lg:top-0 lg:left-0 lg:right-0 h-full w-full lg:flex lg:items-center lg:justify-between lg:px-[120px] md:px-[50px] px-[20px] lg:py-0 py-[50px]'>
                 <div className='lg:w-[50%] w-full'>
                     <h4 className='font-medium lg:text-[22px] text-[20px] capitalize pb-[8px]'>

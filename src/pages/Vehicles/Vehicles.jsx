@@ -37,19 +37,19 @@ const Vehicles = () => {
 
     return (
         <div className="container mx-auto pb-[55px]">
-            <div className="h-[30vh] w-full cars-bg lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-center">
-                <div className="flex items-center justify-between gap-[2px] p-[15px] glass-card rounded-md w-[80%]">
+            <div className="lg:h-[30vh] h-[20vh] w-full cars-bg lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-center">
+                <div className="flex items-center justify-between gap-[2px] lg:p-[15px] p-[5px] glass-card rounded-md lg:w-[80%]">
                     <input
                         type="text"
                         placeholder="Search by model or location..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
-                        className="w-[60%] h-[50px] bg-[#fff] focus:outline-0 rounded-l-md px-[25px]"
+                        className="lg:w-[60%] w-[50%] lg:h-[50px] h-[40px] bg-[#fff] focus:outline-0 rounded-l-md px-[25px]"
                     />
 
                     <select
                         onChange={e => setSortOption(e.target.value)}
-                        className="w-[20%] h-[50px] bg-[#fff] focus:outline-0"
+                        className="w-[20%] lg:h-[50px] h-[40px] bg-[#fff] focus:outline-0"
                     >
                         <option value="newest">Newest First</option>
                         <option value="oldest">Oldest First</option>
@@ -57,9 +57,9 @@ const Vehicles = () => {
                         <option value="highest">Price: High to Low</option>
                     </select>
 
-                    <button className="relative w-[20%] h-[50px] text-white bg-[#FF4C30] overflow-hidden group rounded-r-md flex items-center justify-center btn active:scale-[.9] duration-500">
+                    <button className="relative lg:w-[20%] w-[30%] lg:h-[50px] h-[40px] text-white bg-[#FF4C30] overflow-hidden group rounded-r-md flex items-center justify-center btn active:scale-[.9] duration-500">
                         <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
-                        <span className="relative z-10 flex items-center gap-[10px]">
+                        <span className="relative z-10 flex items-center lg:gap-[10px] gap-[5px]">
                             <span className="uppercase">
                                 Search
                             </span>
@@ -69,13 +69,13 @@ const Vehicles = () => {
                 </div>
             </div>
 
-            <div className="flex justify-between items-start lg:px-[120px] md:px-[50px] px-[20px] py-[30px]">
-                <h4 className='text-[22px] font-medium'>
+            <div className="flex justify-between items-start lg:px-[120px] md:px-[50px] px-[20px] lg:py-[30px] py-[20px]">
+                <h4 className='lg:text-[22px] text-[20px] font-medium'>
                     Our Available Cars
                 </h4>
                 <div className="flex gap-4 items-center">
-                    <button onClick={() => setViewType("grid")}><FaTh className="text-[20px] hover:text-[#FF4C30] duration-500" /></button>
-                    <button onClick={() => setViewType("list")}><FaList className="text-[20px] hover:text-[#FF4C30] duration-500" /></button>
+                    <button onClick={() => setViewType("grid")}><FaTh className="lg:text-[20px] text-[18px] hover:text-[#FF4C30] duration-500" /></button>
+                    <button onClick={() => setViewType("list")}><FaList className="lg:text-[20px] text-[18px] hover:text-[#FF4C30] duration-500" /></button>
                 </div>
             </div>
             {/* Card Contanear */}

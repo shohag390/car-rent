@@ -13,15 +13,15 @@ const Register = () => {
     }
 
     return (
-        <div className='h-full container mx-auto lg:px-[90px] md:px-[50px] px-[20px] flex items-center justify-center bg-[#F8F8F8] py-[55px]'>
-            <div className='h-full w-[70%] bg-[#fff] rounded-md flex items-center'>
-                <div className='w-[50%] flex flex-col items-center justify-center'>
-                    <img className='h-[50vh]' src={image} alt="image" />
+        <div className='h-full container mx-auto lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-center bg-[#F8F8F8] py-[55px]'>
+            <div className='h-full lg:w-[70%] w-full bg-[#fff] rounded-md lg:flex items-center'>
+                <div className='lg:w-[50%] w-full flex flex-col items-center justify-center'>
+                    <img className='lg:h-[50vh] h-full' src={image} alt="image" />
                     <p className='text-[#817F91]' to={"/register"}>
                         Already have an account? <Link to={"/login"} className='text-blue-900 underline hover:text-red-600'>Sign In</Link>
                     </p>
                 </div>
-                <div className='w-[50%] p-[40px]'>
+                <div className='lg:w-[50%] w-full p-[40px]'>
                     <h4 className='text-center font-bold text-[25px] pb-[25px]'>
                         Sign Up
                     </h4>
@@ -71,10 +71,10 @@ const Register = () => {
                     </form>
 
                     <div className='flex items-center flex-col gap-[15px] pt-[25px]'>
-                        <div className='flex items-center gap-[10px] w-full'>
-                            <span className='h-[1px] bg-[#817f91] w-full'></span>
+                        <div className='flex items-center lg:gap-[10px] w-full'>
+                            <span className='h-[1px] bg-[#817f91] lg:w-full w-[40%]'></span>
                             <p className='w-full text-center'>Or Login With</p>
-                            <span className='h-[1px] bg-[#817f91] w-full'></span>
+                            <span className='h-[1px] bg-[#817f91] lg:w-full w-[40%]'></span>
                         </div>
                         <div className='flex items-center justify-center gap-[20px]'>
                             <button className="relative h-[40px] w-[40px] text-white bg-[#1877F2] overflow-hidden group rounded-md border-[1px] btn active:scale-[.9] duration-500 flex items-center justify-center">
