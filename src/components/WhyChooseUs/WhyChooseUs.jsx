@@ -26,7 +26,7 @@ const deals = [
 
 const WhyChooseUs = () => {
     return (
-        <div className=' container mx-auto lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-between py-[80px]'>
+        <div className=' container mx-auto lg:px-[120px] md:px-[50px] px-[20px] lg:flex lg:items-center lg:justify-between py-[80px]'>
             <div className='w-1/2'>
                 <h4 className='text-[22px] font-medium'>
                     Why Choose Us

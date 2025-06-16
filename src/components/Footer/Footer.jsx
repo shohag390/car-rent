@@ -52,7 +52,7 @@ const working = [
 const Footer = () => {
     return (
         <footer className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] pt-[50px]'>
-            <div className='pb-[40px] grid grid-cols-4'>
+            <div className='pb-[40px] grid lg:grid-cols-4 grid-cols-1'>
                 <div>
                     <Link to={"/"}>
                         <img className='h-[40px]' src={logo} alt="" />

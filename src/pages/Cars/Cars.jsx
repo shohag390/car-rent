@@ -29,7 +29,7 @@ const Cars = () => {
             <SectionHeader header={"Our rental fleet"} title={"Vehicle Models"} description={"To contribute to positive change and achieve our sustainability goals with many extraordinary"} />
 
             {/* Card Contanear */}
-            <div className="grid grid-cols-4 gap-[20px]">
+            <div className="grid lg:grid-cols-4 grid-cols-1 gap-[20px]">
                 {visibleCars.map(car => <Vehicle key={car?._id} car={car} />)}
             </div>
 

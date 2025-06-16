@@ -3,7 +3,7 @@ import { IoCheckmarkCircle } from "react-icons/io5";
 
 const BannerTwo = () => {
     return (
-        <div className='banner-two conta mx-auto lg:px-[120px] md:px-[50px] px-[20px] h-[40vh] flex items-center justify-between'>
+        <div className='banner-two conta mx-auto lg:px-[120px] md:px-[50px] px-[20px] h-[40vh] lg:flex lg:items-center lg:justify-between'>
             <div>
                 <h1 className='font-bold text-[50px] leading-[55px] capitalize text-[#fff]'>
                     Save big with our cheap <br /> car rental!

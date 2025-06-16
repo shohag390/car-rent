@@ -6,7 +6,7 @@ import iconeThree from '../../assets/icones/parking.png';
 
 const About = () => {
     return (
-        <div className='flex items-center justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto py-[100px]'>
+        <div className='lg:flex lg:items-center lg:justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto py-[100px]'>
             <div className='w-[40%]'>
                 <img className='rounded-md' src={image} alt="" />
             </div>
@@ -21,7 +21,7 @@ const About = () => {
                     Certain but she but shyness why cottage. Guy the put instrument sir entreaties affronting. Pretended exquisite see cordially the you. Weeks quiet do vexed or whose. Motionless if no to affronting imprudence no precaution. My indulged as disposal strongly attended.
                 </p>
 
-                <div className='flex items-center gap-[30px] pt-[35px]'>
+                <div className='lg:flex lg:items-center gap-[30px] pt-[35px]'>
                     <div className=''>
                         <img src={iconeOne} alt="image" />
                         <div className='flex items-center gap-[15px]'>

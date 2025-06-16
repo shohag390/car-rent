@@ -32,7 +32,7 @@ const Plans = () => {
     return (
         <div className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px]'>
             <SectionHeader header={"Quick & easy car rental"} title={"Plan your trip now"} description={"To contribute to positive change and achieve our sustainability goals with many extraordinary"} />
-            <div className='grid grid-cols-3 gap-[30px]'>
+            <div className='grid lg:grid-cols-3 grid-cols-1 gap-[30px]'>
                 {
                     carPlans?.map((item) => <Plan key={item?.id} item={item} />)
                 }
