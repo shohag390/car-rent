@@ -1,9 +1,10 @@
 import React from 'react';
+import image from '../../assets/images/display_car.png'
 
 const BannerThree = () => {
     return (
-        <div>
-            BannerThree
+        <div className='flex items-center justify-center'>
+            <img className='h-[450px]' src={image} alt="" />
         </div>
     );
 };

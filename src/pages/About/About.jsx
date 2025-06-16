@@ -6,7 +6,7 @@ import iconeThree from '../../assets/icones/parking.png';
 
 const About = () => {
     return (
-        <div className='flex items-center justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto pb-[55px] pt-[80px]'>
+        <div className='flex items-center justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto py-[100px]'>
             <div className='w-[40%]'>
                 <img className='rounded-md' src={image} alt="" />
             </div>

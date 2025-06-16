@@ -6,16 +6,18 @@ import BannerThree from '../components/BannerThree/BannerThree';
 import WhyChooseUs from '../components/WhyChooseUs/WhyChooseUs';
 import Faqs from '../pages/Faqs/Faqs';
 import Testimonials from '../components/Testimonials/Testimonials';
+import Cars from '../pages/Cars/Cars';
 
 const HomeLayout = () => {
     return (
         <>
             <Hero />
-            <About />
             <Plans />
+            <Cars />
+            <About />
             <BannerTwo />
-            <BannerThree />
             <WhyChooseUs />
+            <BannerThree />
             <Faqs />
             <Testimonials />
         </>
