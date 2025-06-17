@@ -7,10 +7,10 @@ import iconeThree from '../../assets/icones/parking.png';
 const About = () => {
     return (
         <div className='flex lg:flex-row flex-col lg:items-center lg:justify-between gap-[20px] lg:px-[120px] md:px-[50px] px-[20px] container mx-auto lg:py-[100px] py-[50px]'>
-            <div className='lg:w-[40%] w-full'>
+            <div data-aos="fade-right" className='lg:w-[40%] w-full'>
                 <img className='rounded-md' src={image} alt="" />
             </div>
-            <div className='lg:w-[60%] w-full'>
+            <div data-aos="fade-left" className='lg:w-[60%] w-full'>
                 <h4 className='lg:text-[22px] text-[20px] font-medium lg:pb-[10px] pb-[5px]'>
                     About Company
                 </h4>

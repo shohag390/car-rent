@@ -27,7 +27,7 @@ const deals = [
 const WhyChooseUs = () => {
     return (
         <div className='container mx-auto lg:px-[120px] md:px-[50px] px-[20px] flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-0 gap-[40px]  lg:py-[80px] py-[50px]'>
-            <div className='lg:w-1/2 w-full'>
+            <div data-aos="fade-right" className='lg:w-1/2 w-full'>
                 <h4 className='lg:text-[22px] text-[20px] font-medium'>
                     Why Choose Us
                 </h4>
@@ -50,7 +50,7 @@ const WhyChooseUs = () => {
                     </span>
                 </button>
             </div>
-            <div className='lg:w-1/2 w-full flex flex-col gap-[20px]'>
+            <div data-aos="fade-left" className='lg:w-1/2 w-full flex flex-col gap-[20px]'>
                 {
                     deals?.map((item, index) => (
                         <div key={index} className='flex lg:flex-row flex-col items-center lg:gap-[30px] gap-[15px] lg:text-left text-center'>

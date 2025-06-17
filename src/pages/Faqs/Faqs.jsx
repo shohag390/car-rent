@@ -40,10 +40,10 @@ const Faqs = () => {
                 }
             />
             <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-[20px] gap-[15px]">
-                <div className="w-full lg:w-1/2">
+                <div data-aos="fade-right" className="w-full lg:w-1/2">
                     <img className='w-full' src={leftImage} alt="FAQ" />
                 </div>
-                <div className="w-full lg:w-1/2 flex flex-col">
+                <div data-aos="flip-left" className="w-full lg:w-1/2 flex flex-col">
                     {faqs.map((faq, index) => {
                         const isActive = openIndex === index;
                         return (

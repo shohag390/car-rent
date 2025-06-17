@@ -8,7 +8,7 @@ import { IoCheckmarkCircle } from 'react-icons/io5';
 
 const Vehicle = ({ car }) => {
     return (
-        <div className="w-full p-[8px] shadow rounded-md group overflow-hidden">
+        <div data-aos="fade-up" className="w-full p-[8px] shadow rounded-md group overflow-hidden">
             <div className="overflow-hidden rounded-md">
                 <img
                     src={car?.imageUrl}
