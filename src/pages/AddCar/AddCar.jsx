@@ -20,7 +20,7 @@ const AddCar = () => {
         data.status = "active";
 
         axios
-            .post("https://server-8amfg072z-md-shohag-alis-projects.vercel.app/car-post", data)
+            .post("https://server-snowy-chi.vercel.app/car-post", data)
             .then((res) => {
                 if (res.data.insertedId) {
                     toast.success("Car successfully posted!");

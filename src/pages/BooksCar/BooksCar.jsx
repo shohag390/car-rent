@@ -28,7 +28,7 @@ const BooksCar = () => {
         console.log(application);
 
 
-        axios.post('https://server-8amfg072z-md-shohag-alis-projects.vercel.app/car-booking', application)
+        axios.post('https://server-snowy-chi.vercel.app/car-booking', application)
             .then((res) => {
                 if (res.data.insertedId) {
                     toast.success('Booking Success')

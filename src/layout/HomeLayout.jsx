@@ -12,7 +12,7 @@ import Loading from '../components/Loading/Loading';
 
 const HomeLayout = () => {
 
-    const carsPromise = fetch('https://server-8amfg072z-md-shohag-alis-projects.vercel.app/cars').then((res) => res.json());
+    const carsPromise = fetch('https://server-snowy-chi.vercel.app/cars').then((res) => res.json());
 
     return (
         <>

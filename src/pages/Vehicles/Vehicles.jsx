@@ -15,7 +15,7 @@ const Vehicles = () => {
     const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
-        fetch("https://server-8amfg072z-md-shohag-alis-projects.vercel.app/cars")
+        fetch("https://server-snowy-chi.vercel.app/cars")
             .then(res => res.json())
             .then(data => setCars(data.filter(car => car.availability)));
     }, []);
