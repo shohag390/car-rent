@@ -39,7 +39,7 @@ const router = createBrowserRouter([
             {
                 path: "/car/:id",
                 element: <CarsDeatils />,
-                loader: ({ params }) => fetch(`http://localhost:3000/cars/${params.id}`)
+                loader: ({ params }) => fetch(`https://server-8amfg072z-md-shohag-alis-projects.vercel.app/cars/${params.id}`)
             },
             {
                 path: "/bookCar/:id",
@@ -52,7 +52,7 @@ const router = createBrowserRouter([
                 element: <PrivateRoute>
                     <ShowBooking />
                 </PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/car-booking-count/car/${params.id}`)
+                loader: ({ params }) => fetch(`https://server-8amfg072z-md-shohag-alis-projects.vercel.app/car-booking-count/car/${params.id}`)
             },
             {
                 path: "/add-car",
