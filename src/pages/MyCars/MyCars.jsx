@@ -1,93 +1,111 @@
-import React, { useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
-
-const initialCars = [
-    { id: 1, model: "Toyota Corolla", price: 20000, fuel: "Petrol" },
-    { id: 2, model: "Honda Civic", price: 25000, fuel: "Diesel" },
-    { id: 3, model: "Tesla Model 3", price: 45000, fuel: "Electric" },
-    { id: 4, model: "Tesla Model 3", price: 45000, fuel: "Electric" },
-];
+import React, { useState, useEffect } from "react";
+import { Link } from 'react-router';
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    Tooltip,
+    ResponsiveContainer,
+} from "recharts";
+import Loading from "../../components/Loading/Loading";
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658"];
 
-const MyCars = () => {
-    const [cars, setCars] = useState(initialCars);
+const MyCars = ({ myCarPromise }) => {
+    const [cars, setCars] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const handleDelete = (id) => {
-        setCars(cars.filter((car) => car.id !== id));
-    };
+    useEffect(() => {
+        const loadCars = async () => {
+            const data = await myCarPromise;
+            setCars(data);
+            setLoading(false);
+        };
+        loadCars();
+    }, [myCarPromise]);
 
     const handleEdit = (id) => {
-        alert(`Edit car with ID ${id}`);
+        console.log("Edit car with ID:", id);
+        // Navigation or modal logic goes here
     };
 
-    // For chart data
+    const handleDelete = (id) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this car?");
+        if (confirmDelete) {
+            setCars((prev) => prev.filter((car) => car.id !== id));
+            // Optionally call API to delete on backend
+        }
+    };
+
+    if (loading)
+        return <Loading />;
+
+    if (cars.length === 0)
+        return <p className="text-center py-10 text-xl font-semibold">You haven't added any cars yet.</p>;
+
     const barData = cars.map((car) => ({
         name: car.model,
         price: car.price,
     }));
 
-    const pieData = [
-        { name: "Petrol", value: cars.filter(c => c.fuel === "Petrol").length },
-        { name: "Diesel", value: cars.filter(c => c.fuel === "Diesel").length },
-        { name: "Electric", value: cars.filter(c => c.fuel === "Electric").length },
-    ];
-
     return (
-        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px]">
-            <h1 className="text-2xl font-bold mb-4">My Cars</h1>
+        <div className="container mx-auto lg:px-[120px] px-[20px] md:px-[50px] py-[55px]">
+            <h1 className="text-2xl font-bold mb-6 text-center sm:text-left">My Cars</h1>
 
-
-            {/* Charts */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-[40px]">
-                <div className="bg-white rounded-lg shadow p-4">
-                    <h2 className="text-lg font-semibold mb-2">Price Comparison</h2>
-                    <ResponsiveContainer width="100%" height={250}>
-                        <BarChart data={barData}>
-                            <XAxis dataKey="name" />
-                            <YAxis />
-                            <Tooltip />
-                            <Bar dataKey="price" fill="#8884d8" />
-                        </BarChart>
-                    </ResponsiveContainer>
-                </div>
-
-                <div className="bg-white rounded-lg shadow p-4">
-                    <h2 className="text-lg font-semibold mb-2">Fuel Type Distribution</h2>
-                    <ResponsiveContainer width="100%" height={250}>
-                        <PieChart>
-                            <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
-                                {pieData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                ))}
-                            </Pie>
-                            <Tooltip />
-                            <Legend />
-                        </PieChart>
-                    </ResponsiveContainer>
-                </div>
+            {/* Chart */}
+            <div className="bg-white rounded-lg shadow p-6 mb-10">
+                <h2 className="text-lg font-semibold mb-4">Price Comparison</h2>
+                <ResponsiveContainer width="100%" height={250}>
+                    <BarChart data={barData}>
+                        <XAxis dataKey="name" />
+                        <YAxis />
+                        <Tooltip />
+                        <Bar dataKey="price" fill="#8884d8" />
+                    </BarChart>
+                </ResponsiveContainer>
             </div>
-            <div className="overflow-x-auto mb-6">
-                <table className="min-w-full border rounded-md">
-                    <thead className="bg-gray-200 text-left">
+
+            {/* Table */}
+            <div className="overflow-x-auto">
+                <table className="min-w-full border rounded-md text-sm sm:text-base">
+                    <thead className="bg-gray-100 text-left">
                         <tr>
+                            <th className="p-3 border">#</th>
+                            <th className="p-3 border">Image</th>
                             <th className="p-3 border">Model</th>
                             <th className="p-3 border">Price</th>
-                            <th className="p-3 border">Fuel</th>
                             <th className="p-3 border">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {cars.map((car) => (
-                            <tr key={car.id} className="hover:bg-gray-100">
+                        {cars.map((car, index) => (
+                            <tr key={car.id || index} className="hover:bg-gray-50 transition">
+                                <td className="p-3 border">{index + 1}</td>
+                                <td className="p-3 border">
+                                    <img
+                                        src={car.imageUrl || "https://via.placeholder.com/80"}
+                                        alt={car.model}
+                                        className="w-16 h-10 object-cover rounded"
+                                    />
+                                </td>
                                 <td className="p-3 border">{car.model}</td>
                                 <td className="p-3 border">${car.price}</td>
-                                <td className="p-3 border">{car.fuel}</td>
                                 <td className="p-3 border space-x-2">
-                                    <button onClick={() => handleEdit(car.id)} className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
-                                        Edit
-                                    </button>
-                                    <button onClick={() => handleDelete(car.id)} className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+
+                                    <Link to={`/show-booking/${car?._id}`}>
+                                        <button
+                                            onClick={() => handleEdit(car.id)}
+                                            className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                                        >
+                                            View Booking
+                                        </button>
+                                    </Link>
+
+                                    <button
+                                        onClick={() => handleDelete(car.id)}
+                                        className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                                    >
                                         Delete
                                     </button>
                                 </td>

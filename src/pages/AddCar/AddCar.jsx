@@ -1,43 +1,26 @@
 import axios from "axios";
-import React, { useState } from "react";
 import { toast } from "react-toastify";
+import UseAuth from "../../hooks/UseAuth";
 
 const AddCar = () => {
-    const [carData, setCarData] = useState({
-        model: "",
-        price: "",
-        availability: "",
-        registrationNumber: "",
-        features: "",
-        description: "",
-        bookingCount: 0,
-        imageUrl: "",
-        location: "",
-    });
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setCarData({ ...carData, [name]: value });
-    };
+    const { user } = UseAuth();
+
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
 
-        // Ensure features are split and trimmed properly
-        const featuresArray = carData.features
-            .split(",")
-            .map((feature) => feature.trim())
-            .filter((f) => f !== ""); // Remove empty strings if any
-
-        // Create a new object to send (avoid directly mutating carData)
-        const carToPost = {
-            ...carData,
-            features: featuresArray,
-            bookingCount: 0, // Ensure default if not editable
-        };
+        const featuresString = data.features;
+        const featuresArray = featuresString.split(',');
+        const features = featuresArray.map(req => req.trim());
+        data.features = features;
+        data.status = "active";
 
         axios
-            .post("http://localhost:3000/car-post", carToPost)
+            .post("http://localhost:3000/car-post", data)
             .then((res) => {
                 if (res.data.insertedId) {
                     toast.success("Car successfully posted!");
@@ -47,7 +30,7 @@ const AddCar = () => {
             })
             .catch((error) => {
                 console.error("Post error:", error);
-                alert("🚫 Failed to post the car. Check the console for errors.");
+                toast.error("Failed to post the car.");
             });
     };
 
@@ -59,63 +42,61 @@ const AddCar = () => {
                     type="text"
                     name="model"
                     placeholder="Car Model"
-                    value={carData.model}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="number"
                     name="price"
                     placeholder="Daily Rental Price"
-                    value={carData.price}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="text"
                     name="availability"
                     placeholder="Availability (yes,no)"
-                    value={carData.availability}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="text"
                     name="registrationNumber"
                     placeholder="Vehicle Registration Number"
-                    value={carData.registrationNumber}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="text"
                     name="features"
                     placeholder="Features (e.g., GPS, AC)"
-                    value={carData.features}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="text"
                     name="location"
                     placeholder="Location"
-                    value={carData.location}
-                    onChange={handleChange}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <input
                     type="text"
                     name="imageUrl"
                     placeholder="Image URL"
-                    value={carData.imageUrl}
-                    onChange={handleChange}
+                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
+                />
+                <input
+                    type="email"
+                    name="email"
+                    readOnly
+                    defaultValue={user.email}
+                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
+                />
+                <input
+                    type="name"
+                    name="name"
+                    readOnly
+                    defaultValue={user.displayName}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full"
                 />
                 <textarea
                     name="description"
                     placeholder="Description"
-                    value={carData.description}
-                    onChange={handleChange}
                     rows={3}
                     className="border border-gray-300 px-4 py-2 rounded-md w-full md:col-span-2"
                 ></textarea>
@@ -124,7 +105,7 @@ const AddCar = () => {
                     type="submit"
                     className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md font-semibold mt-4 md:col-span-2"
                 >
-                    Submit Car Info
+                    Add Car
                 </button>
             </form>
         </div>

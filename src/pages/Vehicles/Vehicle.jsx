@@ -11,8 +11,8 @@ const Vehicle = ({ car }) => {
         <div className="w-full p-[8px] shadow rounded-md group overflow-hidden">
             <div className="overflow-hidden rounded-md">
                 <img
-                    src={car.imageUrl}
-                    alt="car-image"
+                    src={car?.imageUrl}
+                    alt={car.model}
                     className="w-full h-[200px] rounded-md duration-500 group-hover:scale-[1.1]"
                 />
             </div>
@@ -35,7 +35,7 @@ const Vehicle = ({ car }) => {
                 </div>
 
                 <ul className="flex flex-wrap gap-[5px]">
-                    {car?.features.map((feature, index) => (
+                    {car?.features?.map((feature, index) => (
                         <li key={index} className="p-[2px] text-[14px] bg-[#ff4c301a] rounded-md">{feature}</li>
                     ))}
                 </ul>

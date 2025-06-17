@@ -11,6 +11,7 @@ import CarsDeatils from "../components/CarsDeatils/CarsDeatils";
 import MyBookingLayout from "../layout/MyBookingLayout";
 import MyCarsLayout from "../layout/MyCarsLayout";
 import BooksCar from "../pages/BooksCar/BooksCar";
+import ShowBooking from "../pages/ShowBooking/ShowBooking";
 
 const router = createBrowserRouter([
     {
@@ -45,6 +46,13 @@ const router = createBrowserRouter([
                 element: <PrivateRoute>
                     <BooksCar />
                 </PrivateRoute>
+            },
+            {
+                path: "/show-booking/:id",
+                element: <PrivateRoute>
+                    <ShowBooking />
+                </PrivateRoute>,
+                loader: ({ params }) => fetch(`http://localhost:3000/car-booking-count/car/${params.id}`)
             },
             {
                 path: "/add-car",

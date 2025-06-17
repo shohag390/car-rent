@@ -25,6 +25,9 @@ const BooksCar = () => {
             nid
         }
 
+        console.log(application);
+
+
         axios.post('http://localhost:3000/car-booking', application)
             .then((res) => {
                 if (res.data.insertedId) {
