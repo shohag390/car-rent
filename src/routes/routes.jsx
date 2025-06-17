@@ -5,6 +5,12 @@ import HomeLayout from "../layout/HomeLayout";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 import CarsLayout from "../layout/CarsLayout";
+import AddCar from "../pages/AddCar/AddCar";
+import PrivateRoute from "./PrivateRoute";
+import CarsDeatils from "../components/CarsDeatils/CarsDeatils";
+import MyBookingLayout from "../layout/MyBookingLayout";
+import MyCarsLayout from "../layout/MyCarsLayout";
+import BooksCar from "../pages/BooksCar/BooksCar";
 
 const router = createBrowserRouter([
     {
@@ -28,6 +34,35 @@ const router = createBrowserRouter([
             {
                 path: "/available-car",
                 element: <CarsLayout />
+            },
+            {
+                path: "/car/:id",
+                element: <CarsDeatils />,
+                loader: ({ params }) => fetch(`http://localhost:3000/cars/${params.id}`)
+            },
+            {
+                path: "/bookCar/:id",
+                element: <PrivateRoute>
+                    <BooksCar />
+                </PrivateRoute>
+            },
+            {
+                path: "/add-car",
+                element: <PrivateRoute>
+                    <AddCar />
+                </PrivateRoute>
+            },
+            {
+                path: "/my-cars",
+                element: <PrivateRoute>
+                    <MyCarsLayout />
+                </PrivateRoute>
+            },
+            {
+                path: "/my-booking",
+                element: <PrivateRoute>
+                    <MyBookingLayout />
+                </PrivateRoute>
             },
 
         ]

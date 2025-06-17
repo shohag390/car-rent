@@ -2,9 +2,6 @@ import React from 'react';
 
 const SectionHeader = ({ header, title, description }) => {
 
-    console.log(header, title);
-
-
     return (
         <div className='lg:pb-[50px] pb-[20px] flex flex-col items-center justify-center text-center'>
             <h4 className='lg:text-[22px] text-[20px] font-medium'>{title}</h4>

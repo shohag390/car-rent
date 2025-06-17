@@ -7,13 +7,20 @@ import WhyChooseUs from '../components/WhyChooseUs/WhyChooseUs';
 import Faqs from '../pages/Faqs/Faqs';
 import Testimonials from '../components/Testimonials/Testimonials';
 import Cars from '../pages/Cars/Cars';
+import { Suspense } from 'react';
+import Loading from '../components/Loading/Loading';
 
 const HomeLayout = () => {
+
+    const carsPromise = fetch('http://localhost:3000/cars').then((res) => res.json());
+
     return (
         <>
             <Hero />
             <Plans />
-            <Cars />
+            <Suspense fallback={<Loading />}>
+                <Cars carsPromise={carsPromise} />
+            </Suspense>
             <About />
             <BannerTwo />
             <WhyChooseUs />

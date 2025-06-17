@@ -1,21 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import Vehicle from "../Vehicles/Vehicle";
 import { Link } from "react-router";
 import { MdReadMore } from "react-icons/md";
+import { use } from "react";
 
-const Cars = () => {
+const Cars = ({ carsPromise }) => {
 
-    const [cars, setCars] = useState([]);
+    const allCars = use(carsPromise);
+
     const [sortOption, setSortOption] = useState("newest");
     const [visibleCount, setVisibleCount] = useState(8);
 
-
-    useEffect(() => {
-        fetch("/cars.json")
-            .then(res => res.json())
-            .then(data => setCars(data.filter(car => car.availability)));
-    }, []);
+    const cars = allCars.filter((car) => car.availability);
 
     const sortedCars = [...cars].sort((a, b) => {
         if (sortOption === "newest") return b._id.localeCompare(a._id);

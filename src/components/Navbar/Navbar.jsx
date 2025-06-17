@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
 import logo from '../../assets/icones/logo_v4.png';
 import { IoClose, IoLogIn, IoLogOut, IoMenu } from 'react-icons/io5';
+import { AuthContext } from '../../Context/AuthContext';
+import { toast } from 'react-toastify';
 
 
 const navLinks = [
@@ -18,7 +20,7 @@ const navLinks = [
         display: "Add Car"
     },
     {
-        path: "/my-car",
+        path: "/my-cars",
         display: "My Cars"
     },
     {
@@ -28,9 +30,11 @@ const navLinks = [
 ]
 
 const Navbar = () => {
-    const [user, setUser] = useState(true);
+    const navigate = useNavigate();
     const [navbar, setNavbar] = useState(false);
     const [open, setOpen] = useState(false)
+
+    const { user, signOutUser } = use(AuthContext);
 
     const changeBackground = () => {
         if (window.scrollY >= 80) {
@@ -39,6 +43,17 @@ const Navbar = () => {
             setNavbar(false);
         }
     };
+
+    const handleSignOut = () => {
+        signOutUser()
+            .then(() => {
+                toast.success("Sign Out SuccessFull");
+                navigate('/login');
+            })
+            .then((err) => {
+                toast.err(err)
+            })
+    }
 
     window.addEventListener("scroll", changeBackground);
 
@@ -74,7 +89,7 @@ const Navbar = () => {
                 <div className='flex items-center gap-[20px]'>
                     {/* Login & Logout Button */}
                     {
-                        user ? (
+                        !user ? (
                             <Link to={"/login"}>
                                 <button className="relative lg:px-[30px] px-[20px] lg:py-[10px] py-[7px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
                                     <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
@@ -87,7 +102,9 @@ const Navbar = () => {
                                 </button>
                             </Link>
                         ) : (
-                            <button className="relative lg:px-[30px] px-[20px] lg:py-[10px] py-[7px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                            <button
+                                onClick={handleSignOut}
+                                className="relative lg:px-[30px] px-[20px] lg:py-[10px] py-[7px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
                                 <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
                                 <span className="relative z-10 flex items-center lg:gap-[10px] gap-[5px]">
                                     <span>

@@ -15,13 +15,13 @@ const Vehicles = () => {
     const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
-        fetch("/cars.json")
+        fetch("http://localhost:3000/cars")
             .then(res => res.json())
             .then(data => setCars(data.filter(car => car.availability)));
     }, []);
 
     const filteredCars = cars.filter(car =>
-        car.carModel.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        car.model.toLowerCase().includes(searchTerm.toLowerCase()) ||
         car.location.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
@@ -51,13 +51,13 @@ const Vehicles = () => {
                         onChange={e => setSortOption(e.target.value)}
                         className="w-[20%] lg:h-[50px] h-[40px] bg-[#fff] focus:outline-0"
                     >
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
-                        <option value="lowest">Price: Low to High</option>
-                        <option value="highest">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="lowest">Low to High</option>
+                        <option value="highest">High to Low</option>
                     </select>
 
-                    <button className="relative lg:w-[20%] w-[30%] lg:h-[50px] h-[40px] text-white bg-[#FF4C30] overflow-hidden group rounded-r-md flex items-center justify-center btn active:scale-[.9] duration-500">
+                    <button className="relative lg:w-[20%] w-[30%] lg:h-[50px] h-[40px] text-white bg-[#FF4C30] overflow-hidden group rounded-r-md flex items-center justify-center btn duration-500">
                         <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
                         <span className="relative z-10 flex items-center lg:gap-[10px] gap-[5px]">
                             <span className="uppercase">

@@ -7,8 +7,6 @@ import { IoCheckmarkCircle } from 'react-icons/io5';
 
 
 const Vehicle = ({ car }) => {
-    console.log(car);
-
     return (
         <div className="w-full p-[8px] shadow rounded-md group overflow-hidden">
             <div className="overflow-hidden rounded-md">
@@ -21,9 +19,9 @@ const Vehicle = ({ car }) => {
 
             <div>
                 <div className='flex items-center justify-between pt-[5px]'>
-                    <h3 className="text-[18px] font-medium line-clamp-1">{car.carModel}</h3>
+                    <h3 className="text-[18px] font-medium line-clamp-1">{car.model}</h3>
                     <h3 className="text-[18px] font-medium line-clamp-1 text-[#FF4C30]">
-                        ${car.dailyRentalPrice}/day
+                        ${car.price}/day
                     </h3>
                 </div>
                 <div className='flex items-center gap-[4px]'>
