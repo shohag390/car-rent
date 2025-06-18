@@ -2,8 +2,8 @@ import { ScaleLoader } from "react-spinners";
 
 const Loading = () => {
     return (
-        <div className="flex justify-center items-center min-h-[100vh]">
-            <ScaleLoader color="#3b82f6" size={50} speedMultiplier={1.5} />
+        <div className="flex justify-center items-center h-[90vh] bg-[#F8F8F8]">
+            <div className="w-12 h-12 border-4 border-dashed rounded-full animate-spin border-[#FF4C30]"></div>
         </div>
     );
 };

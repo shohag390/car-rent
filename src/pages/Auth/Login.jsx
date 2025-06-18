@@ -64,7 +64,7 @@ const Login = () => {
 
     return (
         <div className='h-full container mx-auto lg:px-[120px] md:px-[50px] px-[20px] flex items-center justify-center bg-[#F8F8F8] lg:py-[55px] py-[45px]'>
-            <div className='h-full lg:w-[65%] bg-[#fff] rounded-md lg:flex items-center'>
+            <div data-aos="fade-up" className='h-full lg:w-[65%] bg-[#fff] rounded-md lg:flex items-center'>
                 <div className='lg:w-[50%] w-full flex flex-col items-center justify-center'>
                     <img className='lg:h-[50vh] h-full' src={image} alt="image" />
                     <p className='text-[#817F91]' to={"/register"}>

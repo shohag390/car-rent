@@ -11,7 +11,7 @@ import CarsDeatils from "../components/CarsDeatils/CarsDeatils";
 import MyBookingLayout from "../layout/MyBookingLayout";
 import MyCarsLayout from "../layout/MyCarsLayout";
 import BooksCar from "../pages/BooksCar/BooksCar";
-import ShowBooking from "../pages/ShowBooking/ShowBooking";
+import UpdateCar from "../pages/UpdateCar/UpdateCar";
 
 const router = createBrowserRouter([
     {
@@ -48,11 +48,10 @@ const router = createBrowserRouter([
                 </PrivateRoute>
             },
             {
-                path: "/show-booking/:id",
+                path: "/update_car/:id",
                 element: <PrivateRoute>
-                    <ShowBooking />
+                    <UpdateCar />
                 </PrivateRoute>,
-                loader: ({ params }) => fetch(`https://server-snowy-chi.vercel.app/car-booking-count/car/${params.id}`)
             },
             {
                 path: "/add-car",

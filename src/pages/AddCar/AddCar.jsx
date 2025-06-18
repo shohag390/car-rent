@@ -1,6 +1,7 @@
 import axios from "axios";
 import { toast } from "react-toastify";
 import UseAuth from "../../hooks/UseAuth";
+import { IoCheckmarkCircle } from "react-icons/io5";
 
 const AddCar = () => {
 
@@ -35,77 +36,88 @@ const AddCar = () => {
     };
 
     return (
-        <div className="max-w-3xl mx-auto bg-[#F8F8F8] p-8 mt-10 shadow-lg rounded-lg">
-            <h2 className="text-2xl font-bold text-center mb-6">Add New Car</h2>
-            <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input
-                    type="text"
-                    name="model"
-                    placeholder="Car Model"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="number"
-                    name="price"
-                    placeholder="Daily Rental Price"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="text"
-                    name="availability"
-                    placeholder="Availability (yes,no)"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="text"
-                    name="registrationNumber"
-                    placeholder="Vehicle Registration Number"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="text"
-                    name="features"
-                    placeholder="Features (e.g., GPS, AC)"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="text"
-                    name="location"
-                    placeholder="Location"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
+        <div className="bg-[#F8F8F8] container mx-auto lg:px-[120px] md:px-[50px] px-[20px] py-[55px] flex items-center justify-center">
+            <form data-aos="fade-up" onSubmit={handleSubmit} className="lg:w-[80%] w-full bg-[#fff] lg:p-[40px] p-[20px] rounded-md flex flex-col gap-[20px]">
+                <h4 className="text-center font-bold text-[25px]">
+                    Add Cars
+                </h4>
+                <div className="flex lg:flex-row flex-col items-center gap-[20px]">
+                    <input
+                        type="text"
+                        name="model"
+                        placeholder="Car Model"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Daily Rental Price"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                </div>
+                <div className="flex lg:flex-row flex-col items-center gap-[20px]">
+                    <input
+                        type="text"
+                        name="availability"
+                        placeholder="Availability (yes,no)"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                    <input
+                        type="text"
+                        name="registrationNumber"
+                        placeholder="Vehicle Registration Number"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                </div>
+                <div className="flex lg:flex-row flex-col items-center gap-[20px]">
+                    <input
+                        type="text"
+                        name="features"
+                        placeholder="Features (e.g., GPS, AC)"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Location"
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                </div>
+                <div className="flex lg:flex-row flex-col items-center gap-[20px]">
+                    <input
+                        type="name"
+                        name="name"
+                        readOnly
+                        defaultValue={user.displayName}
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                    <input
+                        type="email"
+                        name="email"
+                        readOnly
+                        defaultValue={user.email}
+                        className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
+                    />
+                </div>
                 <input
                     type="text"
                     name="imageUrl"
                     placeholder="Image URL"
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="email"
-                    name="email"
-                    readOnly
-                    defaultValue={user.email}
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
-                />
-                <input
-                    type="name"
-                    name="name"
-                    readOnly
-                    defaultValue={user.displayName}
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full"
+                    className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
                 />
                 <textarea
                     name="description"
                     placeholder="Description"
                     rows={3}
-                    className="border border-gray-300 px-4 py-2 rounded-md w-full md:col-span-2"
+                    className="rounded-md border-[1px] border-[#817F91] py-[10px] px-[20px] w-full focus:outline-[1px] outline-[#ff4c30]"
                 ></textarea>
 
-                <button
-                    type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md font-semibold mt-4 md:col-span-2"
-                >
-                    Add Car
+
+                <button type="submit" className="relative lg:px-[40px] px-[20px] py-[10px] flex items-center justify-center text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                    <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                    <span className="relative z-10">
+                        Add Car
+                    </span>
                 </button>
             </form>
         </div>

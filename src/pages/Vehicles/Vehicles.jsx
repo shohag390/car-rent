@@ -3,8 +3,7 @@ import { FaTh, FaList } from "react-icons/fa";
 import Vehicle from "./Vehicle";
 import { FiSearch } from "react-icons/fi";
 import { IoMdCloudDownload } from "react-icons/io";
-
-
+import Loading from "../../components/Loading/Loading";
 
 
 const Vehicles = () => {
@@ -13,12 +12,25 @@ const Vehicles = () => {
     const [sortOption, setSortOption] = useState("newest");
     const [visibleCount, setVisibleCount] = useState(8);
     const [searchTerm, setSearchTerm] = useState("");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        setLoading(true);
         fetch("https://server-snowy-chi.vercel.app/cars")
             .then(res => res.json())
-            .then(data => setCars(data.filter(car => car.availability)));
+            .then(data => {
+                setCars(data.filter(car => car.availability));
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setLoading(false);
+            });
     }, []);
+
+    if (loading) {
+        return <Loading />
+    }
 
     const filteredCars = cars.filter(car =>
         car.model.toLowerCase().includes(searchTerm.toLowerCase()) ||
