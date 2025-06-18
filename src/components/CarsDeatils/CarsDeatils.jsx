@@ -1,11 +1,13 @@
 import { Link, useLoaderData } from 'react-router';
 import { FaCheckCircle, FaCarSide, FaGasPump, FaCogs, FaChair, FaPalette, FaTachometerAlt } from 'react-icons/fa';
+import SectionWithBb from '../SectionWithBb/SectionWithBb';
+import { IoCheckmarkCircle } from 'react-icons/io5';
 
 const CarsDeatils = () => {
     const car = useLoaderData();
 
     return (
-        <div className="max-w-6xl mx-auto p-6 mt-10 bg-white rounded-lg shadow-lg">
+        <div className="container mx-auto lg:px-[120px] md:px-[50px] px-[20px] bg-[#F8F8F8] py-[55px]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Car Image */}
                 <div>
@@ -53,8 +55,14 @@ const CarsDeatils = () => {
 
                     {/* Book Button */}
                     <Link to={`/bookCar/${car._id}`}>
-                        <button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg shadow">
-                            Book This Car
+                        <button className="relative lg:px-[40px] px-[20px] py-[10px] text-white bg-[#FF4C30] overflow-hidden group rounded-md btn active:scale-[.9] duration-500">
+                            <span className="absolute -top-1/2 -left-1/2 w-full h-[200%] bg-white opacity-15 rotate-45 group-hover:translate-x-full transition-transform duration-500 ease-out"></span>
+                            <span className="relative z-10 flex items-center lg:gap-[10px] gap-[5px]">
+                                <span>
+                                    Book Now
+                                </span>
+                                <IoCheckmarkCircle className='text-[20px]' />
+                            </span>
                         </button>
                     </Link>
                 </div>

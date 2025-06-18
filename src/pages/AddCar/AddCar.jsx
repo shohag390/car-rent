@@ -25,6 +25,7 @@ const AddCar = () => {
             .then((res) => {
                 if (res.data.insertedId) {
                     toast.success("Car successfully posted!");
+                    form.reset();
                 } else {
                     toast.error("Something went wrong, please try again.");
                 }
