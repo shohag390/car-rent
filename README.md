@@ -1,12 +1,41 @@
-# React + Vite
+# 🚗 Car Rental App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live Site: [https://car-reant-sm29.netlify.app/](https://car-reant-sm29.netlify.app/)  
+GitHub Repo: [https://github.com/Programming-Hero-Web-Course4/b11a11-client-side-shohag390](https://github.com/Programming-Hero-Web-Course4/b11a11-client-side-shohag390)
 
-Currently, two official plugins are available:
+A modern and responsive Car Rental web application where users can browse available cars, rent cars, view their bookings, and manage listings. The app includes Firebase authentication, beautiful UI animations, data visualizations, and interactive charts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🔧 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🔐 Firebase Authentication (Email/Password + Google Login)
+- 🚘 Car Listing with Grid/List Toggle View
+- 📊 Booking Data Visualization using Recharts
+- 📦 CRUD Operations for Car Listings
+- 🎨 Beautiful animations using AOS and Framer Motion
+- 📱 Fully Responsive for Desktop, Tablet, and Mobile
+- 🧭 Protected Routes and Role-based Access
+- 🌐 Live Filtering, Sorting, and Search
+- 🍞 Toast Notifications for UX feedback
+- ⏳ Loading Spinners with `react-spinners`
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology      | Purpose                     |
+|------------------|------------------------------|
+| **React**        | Core frontend framework     |
+| **Vite**         | Fast bundler and dev server |
+| **Tailwind CSS** | Utility-first CSS framework |
+| **Firebase**     | Auth & backend integration  |
+| **Axios**        | API requests                |
+| **AOS**          | Scroll-based animations     |
+| **Framer Motion**| Smooth animation library    |
+| **Recharts**     | Data visualization          |
+| **React Toastify** | Notifications             |
+| **React Spinners** | Loading indicators        |
+| **Swiper.js**    | Carousels and sliders       |
+
+---
