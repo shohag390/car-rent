@@ -19,10 +19,7 @@ const AddCar = () => {
     data.status = "active";
 
     axios
-      .post(
-        "https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/car-post",
-        data
-      )
+      .post("https://car-rent-server-orpin.vercel.app/car-post", data)
       .then((res) => {
         if (res.data.insertedId) {
           toast.success("Car successfully posted!");

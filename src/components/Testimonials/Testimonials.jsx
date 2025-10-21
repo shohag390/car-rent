@@ -12,36 +12,35 @@ const Testimonials = () => {
     {
       title:
         "I rented a car for a 3-day business trip, and the experience was fantastic!The car was clean, modern, and fuel-efficient.Pick-up and drop-off were quick and hassle-free",
-      userImage:
-        "https://i.ibb.co/gMQ9XXmj/young-bearded-man-with-striped-shirt-273609-5677.jpg",
+      userImage: "https://i.ibb.co.com/gb1jvqR5/download.jpg",
       name: "Randy E. Jones",
       location: "Davenport, IA 52803",
     },
     {
       title:
         "We used this service for our family road trip.The SUV was spacious and super comfortable.Kids loved the ride and my wife. The booking process was smooth and stress-free.",
-      userImage: "https://i.ibb.co/TNX13bs/download.jpg",
+      userImage: "https://i.ibb.co.com/9HV3h2CZ/images.jpg",
       name: "Patrick J. McBride",
       location: "Houston, TX 77036",
     },
     {
       title:
         "I was nervous about renting a car for the first time.But the staff explained everything clearly and patiently.No hidden charges, and the rates were affordable.Now I feel confident renting anytime!",
-      userImage: "https://i.ibb.co/cct5N6g2/images.jpg",
+      userImage: "https://i.ibb.co.com/9HV3h2CZ/images.jpg",
       name: "Danny A. Morris",
       location: "Glendale, AZ 85301",
     },
     {
       title:
         "My boyfriend and I booked a car for a weekend trip.We got a sleek sedan that looked and felt luxurious.The rental was super clean and smelled great too!Loved the easy online booking and timely pickup.",
-      userImage: "https://i.ibb.co/HLsPcMvX/images-3.jpg",
+      userImage: "https://i.ibb.co.com/0yXbGb47/download-2.jpg",
       name: "Matthew R. Carpenter",
       location: "Milwaukee, WI 53202",
     },
     {
       title:
         "I've used this rental service multiple times now.They always deliver clean, reliable vehicles.The loyalty discounts are a nice bonus!I appreciate the consistent service and friendly staff.",
-      userImage: "https://i.ibb.co/4RqvM3fc/images-2.jpg",
+      userImage: "https://i.ibb.co.com/FLnr0K3N/images-1.jpg",
       name: "Drew C. Fujimoto",
       location: "Mandarin, FL 32223",
     },

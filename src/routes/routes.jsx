@@ -1,7 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import App from "../App";
 import ErrorPage from "../pages/ErrorPage/ErrorPage";
-import HomeLayout from "../layout/HomeLayout";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 import CarsLayout from "../layout/CarsLayout";
@@ -12,6 +11,7 @@ import MyBookingLayout from "../layout/MyBookingLayout";
 import MyCarsLayout from "../layout/MyCarsLayout";
 import BooksCar from "../pages/BooksCar/BooksCar";
 import UpdateCar from "../pages/UpdateCar/UpdateCar";
+import HomeLayout from "../layout/HomeLayout";
 
 const router = createBrowserRouter([
   {
@@ -21,7 +21,6 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        path: "/",
         Component: HomeLayout,
       },
       {
@@ -40,9 +39,7 @@ const router = createBrowserRouter([
         path: "/car/:id",
         element: <CarsDeatils />,
         loader: ({ params }) =>
-          fetch(
-            `https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/cars/${params.id}`
-          ),
+          fetch(`https://car-rent-server-orpin.vercel.app/cars/${params.id}`),
       },
       {
         path: "/bookCar/:id",

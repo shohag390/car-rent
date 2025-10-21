@@ -29,7 +29,7 @@ const CarsDeatils = () => {
         {/* Car Details */}
         <div className="space-y-4">
           <h2 className="text-3xl font-bold text-gray-800">{car.model}</h2>
-          <p className="text-xl text-blue-600 font-semibold">৳ {car.price}</p>
+          <p className="text-xl text-blue-600 font-semibold">$ {car.price}</p>
 
           <div className="text-sm text-gray-600 space-y-1">
             <p>

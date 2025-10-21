@@ -14,9 +14,7 @@ const MyCars = ({ myCarPromise }) => {
 
   const handleDelete = (id) => {
     axios
-      .delete(
-        `https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/cars/${id}`
-      )
+      .delete(`https://car-rent-server-orpin.vercel.app/cars/${id}`)
       .then((res) => {
         if (res.data.deletedCount > 0) {
           toast.success("Car deleted successfully!");

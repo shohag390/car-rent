@@ -25,10 +25,7 @@ const BooksCar = () => {
     };
 
     axios
-      .post(
-        "https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/car-booking",
-        application
-      )
+      .post("https://car-rent-server-orpin.vercel.app/car-booking", application)
       .then((res) => {
         if (res.data.insertedId) {
           toast.success("Booking Successful!");

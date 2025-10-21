@@ -13,9 +13,7 @@ const UpdateCar = () => {
 
   useEffect(() => {
     axios
-      .get(
-        `https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/cars/${id}`
-      )
+      .get(`https://car-rent-server-orpin.vercel.app//cars/${id}`)
       .then((res) => setCar(res.data))
       .catch((err) => console.error("Failed to load car:", err));
   }, [id]);
@@ -35,10 +33,7 @@ const UpdateCar = () => {
     data.status = "active";
 
     axios
-      .patch(
-        `https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/cars/${id}`,
-        data
-      )
+      .patch(`https://car-rent-server-orpin.vercel.app//cars/${id}`, data)
       .then((res) => {
         if (res.data.modifiedCount > 0) {
           toast.success("Car updated successfully!");
