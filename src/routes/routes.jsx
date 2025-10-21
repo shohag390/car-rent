@@ -14,66 +14,78 @@ import BooksCar from "../pages/BooksCar/BooksCar";
 import UpdateCar from "../pages/UpdateCar/UpdateCar";
 
 const router = createBrowserRouter([
-    {
+  {
+    path: "/",
+    Component: App,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
         path: "/",
-        Component: App,
-        errorElement: <ErrorPage />,
-        children: [
-            {
-                index: true,
-                path: "/",
-                Component: HomeLayout
-            },
-            {
-                path: "/login",
-                element: <Login />
-            },
-            {
-                path: "/register",
-                element: <Register />
-            },
-            {
-                path: "/available-car",
-                element: <CarsLayout />
-            },
-            {
-                path: "/car/:id",
-                element: <CarsDeatils />,
-                loader: ({ params }) => fetch(`https://server-snowy-chi.vercel.app/cars/${params.id}`)
-            },
-            {
-                path: "/bookCar/:id",
-                element: <PrivateRoute>
-                    <BooksCar />
-                </PrivateRoute>
-            },
-            {
-                path: "/update_car/:id",
-                element: <PrivateRoute>
-                    <UpdateCar />
-                </PrivateRoute>,
-            },
-            {
-                path: "/add-car",
-                element: <PrivateRoute>
-                    <AddCar />
-                </PrivateRoute>
-            },
-            {
-                path: "/my-cars",
-                element: <PrivateRoute>
-                    <MyCarsLayout />
-                </PrivateRoute>
-            },
-            {
-                path: "/my-booking",
-                element: <PrivateRoute>
-                    <MyBookingLayout />
-                </PrivateRoute>
-            },
-
-        ]
-    },
+        Component: HomeLayout,
+      },
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
+      {
+        path: "/available-car",
+        element: <CarsLayout />,
+      },
+      {
+        path: "/car/:id",
+        element: <CarsDeatils />,
+        loader: ({ params }) =>
+          fetch(
+            `https://car-rent-server-git-main-md-shohag-alis-projects.vercel.app/cars/${params.id}`
+          ),
+      },
+      {
+        path: "/bookCar/:id",
+        element: (
+          <PrivateRoute>
+            <BooksCar />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/update_car/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateCar />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/add-car",
+        element: (
+          <PrivateRoute>
+            <AddCar />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/my-cars",
+        element: (
+          <PrivateRoute>
+            <MyCarsLayout />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/my-booking",
+        element: (
+          <PrivateRoute>
+            <MyBookingLayout />
+          </PrivateRoute>
+        ),
+      },
+    ],
+  },
 ]);
 
 export default router;
